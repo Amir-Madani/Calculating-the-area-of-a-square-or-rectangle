@@ -1,294 +1,232 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
 
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
-    <title>محاسبه مساحت مستطیل یا مربع</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap');
 
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap');
+#daroo-custom-popup,
+#daroo-custom-popup * {
+    box-sizing: border-box;
+    font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif !important;
+}
 
-        * {
-            font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;            box-sizing: border-box;
-        }
+#daroo-custom-popup {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100dvh !important;
+    z-index: 9999999 !important;
+    display: none;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px !important;
+    direction: rtl !important;
+    overflow: hidden !important;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: #f1f3f8;
-            padding: 20px;
-        }
+#daroo-custom-popup.daroo-visible {
+    display: flex !important;
+    animation: darooFade .25s ease;
+}
 
-        .container {
-            background: white;
-            width: 100%;
-            max-width: 420px;
-            padding: 30px;
-            border-radius: 15px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
-            text-align: center;
-        }
+#daroo-custom-popup .daroo-overlay {
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(25, 4, 13, .8) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
 
-        h2 {
-            font-size: 20px;
-            color: #333;
-            margin-bottom: 25px;
-        }
+#daroo-custom-popup .daroo-modal {
+    width: 100% !important;
+    max-width: 345px !important;
+    max-height: 92dvh !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    position: relative !important;
+    z-index: 2 !important;
+    background: #fff !important;
+    border-radius: 20px !important;
+    border: 1px solid rgba(218, 164, 83, .55) !important;
+    text-align: center !important;
+    box-shadow: 0 24px 60px rgba(30, 0, 12, .4) !important;
+    animation: darooZoom .3s ease;
+}
 
-        .buttons {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
+#daroo-custom-popup .daroo-header {
+    background: linear-gradient(135deg, #5b0b25 0%, #8f1238 60%, #3b1024 100%) !important;
+    padding: 13px 44px 11px 14px !important;
+    position: relative !important;
+}
 
-        button {
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 15px;
-            transition: 0.2s;
-        }
+#daroo-custom-popup .daroo-header-label {
+    color: #f6d58a !important;
+    font-size: 11px !important;
+    font-weight: 800 !important;
+    margin-bottom: 2px !important;
+}
 
-        .shape-btn {
-            flex: 1;
-            background: #e8eaf0;
-            color: #333;
-        }
+#daroo-custom-popup .daroo-header-title {
+    color: #fff !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    margin: 0 !important;
+    line-height: 1.5 !important;
+}
 
-        .shape-btn.active {
-            background: #5b5bd6;
-            color: white;
-        }
+#daroo-custom-popup .daroo-close {
+    position: absolute !important;
+    top: 10px !important;
+    left: 10px !important;
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    max-width: 30px !important;
+    max-height: 30px !important;
+    aspect-ratio: 1 / 1 !important;
+    flex-shrink: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    background: rgba(255, 255, 255, .95) !important;
+    color: #74102f !important;
+    font-size: 20px !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    z-index: 5 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 1 !important;
+}
 
-        .input-group {
-            text-align: right;
-            margin-bottom: 18px;
-        }
+#daroo-custom-popup .daroo-image-area {
+    position: relative !important;
+    background: #ffffff !important;
+    padding: 10px 16px 4px !important;
+}
 
-        label {
-            display: block;
-            margin-bottom: 8px;
-            font-size: 14px;
-            color: #444;
-        }
+#daroo-custom-popup .daroo-image {
+    width: 100% !important;
+    height: 138px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-decoration: none !important;
+}
 
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 16px;
-            outline: none;
-            direction: rtl;
-        }
+#daroo-custom-popup .daroo-image img {
+    display: block !important;
+    width: auto !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+}
 
-        input:focus {
-            border-color: #5b5bd6;
-        }
+#daroo-custom-popup .daroo-discount {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    background: linear-gradient(135deg, #d9a441, #f3d58c) !important;
+    color: #541027 !important;
+    font-size: 11px !important;
+    font-weight: 900 !important;
+    padding: 4px 10px !important;
+    border-radius: 20px !important;
+}
 
-        .calculate-btn {
-            width: 100%;
-            background: #5b5bd6;
-            color: white;
-            margin-top: 5px;
-        }
+#daroo-custom-popup .daroo-content {
+    padding: 8px 14px 14px !important;
+    background: #fff !important;
+}
 
-        .calculate-btn:hover {
-            background: #4545b5;
-        }
+#daroo-custom-popup .daroo-product-title {
+    color: #5b1029 !important;
+    font-size: 14px !important;
+    font-weight: 900 !important;
+    line-height: 1.6 !important;
+    margin: 0 0 8px !important;
+}
 
-        .result {
-            margin-top: 20px;
-            padding: 15px;
-            background: #eef0ff;
-            color: #333;
-            border-radius: 8px;
-            display: none;
-            line-height: 2;
-        }
+#daroo-custom-popup .daroo-expiry-box {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    margin: 0 0 8px !important;
+    padding: 6px 10px !important;
+    background: #fff6e6 !important;
+    border: 1px solid #e6b863 !important;
+    border-radius: 10px !important;
+    color: #7d1936 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+}
 
-        .help-btn {
-            margin-top: 15px;
-            background: transparent;
-            color: #5b5bd6;
-        }
+#daroo-custom-popup .daroo-price-box {
+    background: #fff9f2 !important;
+    border: 1px dashed #d7a64e !important;
+    border-radius: 11px !important;
+    padding: 7px 10px !important;
+    margin-bottom: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+}
 
-        .help-text {
-            display: none;
-            background: #fff8e7;
-            padding: 12px;
-            border-radius: 8px;
-            font-size: 13px;
-            line-height: 2;
-            margin-top: 12px;
-            text-align: right;
-        }
+#daroo-custom-popup .daroo-old-price {
+    color: #9c8587 !important;
+    font-size: 12px !important;
+    text-decoration: line-through !important;
+}
 
-        @media (max-width: 480px) {
-            .container {
-                padding: 22px 18px;
-            }
+#daroo-custom-popup .daroo-new-price {
+    color: #a3133d !important;
+    font-size: 20px !important;
+    font-weight: 900 !important;
+    line-height: 1.2 !important;
+    margin: 0 !important;
+}
 
-            h2 {
-                font-size: 18px;
-            }
-        }
-    </style>
-</head>
+#daroo-custom-popup .daroo-new-price small {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+}
 
-<body>
+#daroo-custom-popup .daroo-button {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 42px !important;
+    background: linear-gradient(135deg, #b91545, #790d31) !important;
+    color: #fff !important;
+    border-radius: 10px !important;
+    text-decoration: none !important;
+    font-size: 13px !important;
+    font-weight: 900 !important;
+}
 
-<div class="container">
+@keyframes darooFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
 
-    <h2>محاسبه مساحت مستطیل یا مربع</h2>
+@keyframes darooZoom {
+    from { opacity: 0; transform: scale(.94); }
+    to { opacity: 1; transform: scale(1); }
+}
 
-    <div class="buttons">
-        <button class="shape-btn active" id="squareBtn"
-            onclick="selectShape('square')">
-            مربع
-        </button>
-
-        <button class="shape-btn" id="rectangleBtn"
-            onclick="selectShape('rectangle')">
-            مستطیل
-        </button>
-    </div>
-
-    <div class="input-group">
-        <label id="firstLabel">طول ضلع مربع</label>
-        <input type="number" id="firstInput"
-            placeholder="مقدار را وارد کنید" min="0" step="any">
-    </div>
-
-    <div class="input-group" id="secondGroup" style="display:none;">
-        <label>عرض مستطیل</label>
-        <input type="number" id="secondInput"
-            placeholder="عرض را وارد کنید" min="0" step="any">
-    </div>
-
-    <button class="calculate-btn" onclick="calculateArea()">
-        محاسبه
-    </button>
-
-    <div class="result" id="result"></div>
-
-    <button class="help-btn" onclick="toggleHelp()">
-        راهنما
-    </button>
-
-    <div class="help-text" id="helpText">
-        <strong>راهنمای استفاده:</strong>
-        <br>
-        ۱. ابتدا نوع شکل (مربع یا مستطیل) را انتخاب کنید.
-        <br>
-        ۲. اندازه ضلع یا طول و عرض را وارد کنید.
-        <br>
-        ۳. روی دکمه محاسبه کلیک کنید.
-        <br>
-        ۴. مساحت نهایی در پایین نمایش داده می‌شود.
-        <br><br>
-        فرمول مربع: ضلع × ضلع
-        <br>
-        فرمول مستطیل: طول × عرض
-    </div>
-
-</div>
-
-<script>
-
-    let selectedShape = "square";
-
-    function selectShape(shape) {
-
-        selectedShape = shape;
-
-        const squareBtn = document.getElementById("squareBtn");
-        const rectangleBtn = document.getElementById("rectangleBtn");
-        const secondGroup = document.getElementById("secondGroup");
-        const firstLabel = document.getElementById("firstLabel");
-        const result = document.getElementById("result");
-
-        result.style.display = "none";
-
-        if (shape === "square") {
-
-            squareBtn.classList.add("active");
-            rectangleBtn.classList.remove("active");
-
-            firstLabel.innerText = "طول ضلع مربع";
-            secondGroup.style.display = "none";
-
-        } else {
-
-            rectangleBtn.classList.add("active");
-            squareBtn.classList.remove("active");
-
-            firstLabel.innerText = "طول مستطیل";
-            secondGroup.style.display = "block";
-
-        }
+@media (max-width: 480px) {
+    #daroo-custom-popup .daroo-modal {
+        max-width: calc(100vw - 24px) !important;
     }
-
-    function calculateArea() {
-
-        const first = parseFloat(
-            document.getElementById("firstInput").value
-        );
-
-        const second = parseFloat(
-            document.getElementById("secondInput").value
-        );
-
-        const result = document.getElementById("result");
-
-        if (isNaN(first) || first <= 0) {
-            alert("لطفاً مقدار معتبر وارد کنید.");
-            return;
-        }
-
-        let area;
-
-        if (selectedShape === "square") {
-
-            area = first * first;
-
-        } else {
-
-            if (isNaN(second) || second <= 0) {
-                alert("لطفاً عرض مستطیل را وارد کنید.");
-                return;
-            }
-
-            area = first * second;
-
-        }
-
-        result.innerHTML =
-            "مساحت نهایی: <strong>" + area + "</strong>";
-
-        result.style.display = "block";
+    #daroo-custom-popup .daroo-image {
+        height: 112px !important;
     }
-
-    function toggleHelp() {
-
-        const help = document.getElementById("helpText");
-
-        if (help.style.display === "block") {
-            help.style.display = "none";
-        } else {
-            help.style.display = "block";
-        }
-
-    }
-
-</script>
-
-</body>
-</html>
+}
+</style>
