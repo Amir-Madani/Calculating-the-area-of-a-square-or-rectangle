@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <title>محاسبه مساحت مستطیل یا مربع</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap');
+
+        * {
+            font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f1f3f8;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        button {
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .shape-btn {
+            flex: 1;
+            background: #e8eaf0;
+            color: #333;
+        }
+
+        .shape-btn.active {
+            background: #5b5bd6;
+            color: white;
+        }
+
+        .input-group {
+            text-align: right;
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            direction: rtl;
+        }
+
+        input:focus {
+            border-color: #5b5bd6;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            background: #5b5bd6;
+            color: white;
+            margin-top: 5px;
+        }
+
+        .calculate-btn:hover {
+            background: #4545b5;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #eef0ff;
+            color: #333;
+            border-radius: 8px;
+            display: none;
+            line-height: 2;
+        }
+
+        .help-btn {
+            margin-top: 15px;
+            background: transparent;
+            color: #5b5bd6;
+        }
+
+        .help-text {
+            display: none;
+            background: #fff8e7;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 2;
+            margin-top: 12px;
+            text-align: right;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 22px 18px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>محاسبه مساحت مستطیل یا مربع</h2>
+
+    <div class="buttons">
+        <button class="shape-btn active" id="squareBtn"
+            onclick="selectShape('square')">
+            مربع
+        </button>
+
+        <button class="shape-btn" id="rectangleBtn"
+            onclick="selectShape('rectangle')">
+            مستطیل
+        </button>
+    </div>
+
+    <div class="input-group">
+        <label id="firstLabel">طول ضلع مربع</label>
+        <input type="number" id="firstInput"
+            placeholder="مقدار را وارد کنید" min="0" step="any">
+    </div>
+
+    <div class="input-group" id="secondGroup" style="display:none;">
+        <label>عرض مستطیل</label>
+        <input type="number" id="secondInput"
+            placeholder="عرض را وارد کنید" min="0" step="any">
+    </div>
+
+    <button class="calculate-btn" onclick="calculateArea()">
+        محاسبه
+    </button>
+
+    <div class="result" id="result"></div>
+
+    <button class="help-btn" onclick="toggleHelp()">
+        راهنما
+    </button>
+
+    <div class="help-text" id="helpText">
+        <strong>راهنمای استفاده:</strong>
+        <br>
+        ۱. ابتدا نوع شکل (مربع یا مستطیل) را انتخاب کنید.
+        <br>
+        ۲. اندازه ضلع یا طول و عرض را وارد کنید.
+        <br>
+        ۳. روی دکمه محاسبه کلیک کنید.
+        <br>
+        ۴. مساحت نهایی در پایین نمایش داده می‌شود.
+        <br><br>
+        فرمول مربع: ضلع × ضلع
+        <br>
+        فرمول مستطیل: طول × عرض
+    </div>
+
+</div>
+
+<script>
+
+    let selectedShape = "square";
+
+    function selectShape(shape) {
+
+        selectedShape = shape;
+
+        const squareBtn = document.getElementById("squareBtn");
+        const rectangleBtn = document.getElementById("rectangleBtn");
+        const secondGroup = document.getElementById("secondGroup");
+        const firstLabel = document.getElementById("firstLabel");
+        const result = document.getElementById("result");
+
+        result.style.display = "none";
+
+        if (shape === "square") {
+
+            squareBtn.classList.add("active");
+            rectangleBtn.classList.remove("active");
+
+            firstLabel.innerText = "طول ضلع مربع";
+            secondGroup.style.display = "none";
+
+        } else {
+
+            rectangleBtn.classList.add("active");
+            squareBtn.classList.remove("active");
+
+            firstLabel.innerText = "طول مستطیل";
+            secondGroup.style.display = "block";
+
+        }
+    }
+
+    function calculateArea() {
+
+        const first = parseFloat(
+            document.getElementById("firstInput").value
+        );
+
+        const second = parseFloat(
+            document.getElementById("secondInput").value
+        );
+
+        const result = document.getElementById("result");
+
+        if (isNaN(first) || first <= 0) {
+            alert("لطفاً مقدار معتبر وارد کنید.");
+            return;
+        }
+
+        let area;
+
+        if (selectedShape === "square") {
+
+            area = first * first;
+
+        } else {
+
+            if (isNaN(second) || second <= 0) {
+                alert("لطفاً عرض مستطیل را وارد کنید.");
+                return;
+            }
+
+            area = first * second;
+
+        }
+
+        result.innerHTML =
+            "مساحت نهایی: <strong>" + area + "</strong>";
+
+        result.style.display = "block";
+    }
+
+    function toggleHelp() {
+
+        const help = document.getElementById("helpText");
+
+        if (help.style.display === "block") {
+            help.style.display = "none";
+        } else {
+            help.style.display = "block";
+        }
+
+    }
+
+</script>
+
+</body>
+</html>
